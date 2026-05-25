@@ -1,0 +1,50 @@
+.booking-card {
+  border: 1px solid #E0E0E0;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 12px;
+  background-color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.booking-card__infos p {
+  margin: 6px 0;
+  color: #1A1A1A;
+  font-size: 0.95rem;
+}
+
+.booking-card__label {
+  font-weight: bold;
+  color: #1A1A1A;
+}
+
+.booking-card__success {
+  color: #1E5631;
+  font-weight: bold;
+  margin-top: 10px;
+  background-color: #EAFAF1;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.booking-card__btn {
+  background-color: #FF6600;
+  color: #FFFFFF;
+  padding: 10px 24px;
+  border-radius: 8px;
+  border: none;
+  font-weight: bold;
+  margin-top: 12px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background-color 0.2s ease;
+}
+
+.booking-card__btn:hover:not(:disabled) {
+  background-color: #E05A00;
+}
+
+.booking-card__btn:disabled {
+  background-color: #CCCCCC;
+  cursor: not-allowed;
+}

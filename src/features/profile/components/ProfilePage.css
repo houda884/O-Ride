@@ -1,0 +1,599 @@
+/* ─── ViewProfilePage.css ─────────────────────────────── */
+/* Carpool PWA — View/Edit Profile (Mobile Only)           */
+/* Colors: Orange #F97316 · Black #111 · White #FFF        */
+/* Font: Outfit                                            */
+/* ──────────────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap');
+
+/* ─── Variables (shared across app) ───────────────────── */
+:root {
+  --orange: #F97316;
+  --orange-dark: #EA580C;
+  --orange-light: #FFF7ED;
+  --orange-glow: rgba(249, 115, 22, 0.35);
+  --orange-glow-strong: rgba(249, 115, 22, 0.45);
+  --orange-ring: rgba(249, 115, 22, 0.1);
+  --black: #111111;
+  --black-soft: #333333;
+  --white: #FFFFFF;
+  --bg: #F5F5F5;
+  --card-border: #EEEEEE;
+  --input-border: #E8E8E8;
+  --text-primary: #111111;
+  --text-secondary: #666666;
+  --text-muted: #999999;
+  --text-faint: #AAAAAA;
+  --red: #DC2626;
+  --red-light: #FEF2F2;
+  --red-glow: rgba(220, 38, 38, 0.2);
+  --font: 'Outfit', 'DM Sans', system-ui, sans-serif;
+}
+
+/* ─── Reset ───────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ─── Page ────────────────────────────────────────────── */
+.vp-page {
+  min-height: 100vh;
+  background: var(--bg);
+  font-family: var(--font);
+  color: var(--text-primary);
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* ─── Top Bar ─────────────────────────────────────────── */
+.vp-topbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--card-border);
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.vp-topbar__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.vp-topbar__back {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1.5px solid var(--card-border);
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--black);
+  transition: border-color 0.2s;
+}
+
+.vp-topbar__back:hover {
+  border-color: var(--orange);
+}
+
+.vp-topbar__title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--black);
+  letter-spacing: -0.3px;
+}
+
+.vp-topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vp-topbar__lang-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1.5px solid var(--card-border);
+  background: var(--white);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: var(--font);
+  color: var(--black);
+  transition: border-color 0.2s;
+}
+
+.vp-topbar__lang-btn:hover {
+  border-color: var(--orange);
+}
+
+.vp-topbar__edit-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: none;
+  background: var(--orange);
+  color: var(--white);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: var(--font);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.vp-topbar__edit-btn:hover {
+  background: var(--orange-dark);
+  box-shadow: 0 4px 12px var(--orange-glow);
+}
+
+.vp-topbar__edit-btn:active {
+  transform: scale(0.96);
+}
+
+/* ─── Content ─────────────────────────────────────────── */
+.vp-content {
+  padding: 16px 16px 120px;
+}
+
+/* ─── Loading / Error ─────────────────────────────────── */
+.vp-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  font-size: 15px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.vp-error {
+  background: var(--red-light);
+  color: var(--red);
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ─── Avatar Section ──────────────────────────────────── */
+.vp-avatar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24px;
+  animation: vpFadeIn 0.4s ease both;
+}
+
+.vp-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 3px solid var(--card-border);
+  background-color: #EEE;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--text-muted);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.25s, transform 0.25s;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.vp-avatar:hover {
+  border-color: var(--orange);
+  transform: scale(1.04);
+}
+
+.vp-avatar__overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s;
+  opacity: 0;
+}
+
+.vp-avatar:hover .vp-avatar__overlay {
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 1;
+}
+
+.vp-avatar__overlay svg {
+  stroke: var(--white);
+}
+
+.vp-avatar__input {
+  display: none;
+}
+
+.vp-avatar__name {
+  margin-top: 12px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.vp-avatar__email {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.vp-avatar__date {
+  font-size: 11px;
+  color: var(--text-faint);
+  font-weight: 500;
+  margin-top: 6px;
+}
+
+/* ─── Stats Row ───────────────────────────────────────── */
+.vp-stats {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.vp-stat {
+  flex: 1;
+  background: var(--white);
+  border-radius: 14px;
+  padding: 14px 10px;
+  border: 1px solid var(--card-border);
+  text-align: center;
+}
+
+.vp-stat__value {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--black);
+  letter-spacing: -0.5px;
+}
+
+.vp-stat__value--orange {
+  color: var(--orange);
+}
+
+.vp-stat__value--green {
+  color: #22C55E;
+}
+
+.vp-stat__label {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+/* ─── Info Card ───────────────────────────────────────── */
+.vp-card {
+  background: var(--white);
+  border-radius: 18px;
+  padding: 18px 16px;
+  border: 1px solid var(--card-border);
+  margin-bottom: 12px;
+}
+
+.vp-card:nth-child(1) { animation: vpSlideUp 0.4s ease 0.00s both; }
+.vp-card:nth-child(2) { animation: vpSlideUp 0.4s ease 0.05s both; }
+.vp-card:nth-child(3) { animation: vpSlideUp 0.4s ease 0.10s both; }
+.vp-card:nth-child(4) { animation: vpSlideUp 0.4s ease 0.15s both; }
+.vp-card:nth-child(5) { animation: vpSlideUp 0.4s ease 0.20s both; }
+
+.vp-card__title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+/* ─── Info Row ────────────────────────────────────────── */
+.vp-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px solid #F5F5F5;
+}
+
+.vp-row:last-child {
+  border-bottom: none;
+}
+
+.vp-row__label {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.vp-row__value {
+  font-size: 14px;
+  color: var(--text-primary);
+  font-weight: 600;
+  text-align: right;
+  max-width: 55%;
+  word-break: break-word;
+}
+
+.vp-row__value--empty {
+  color: var(--text-faint);
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* ─── Preference Tags ─────────────────────────────────── */
+.vp-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-right: 6px;
+  margin-bottom: 6px;
+}
+
+.vp-tag--yes {
+  background: var(--orange-light);
+  color: var(--orange);
+}
+
+.vp-tag--no {
+  background: #F5F5F5;
+  color: var(--text-muted);
+}
+
+/* ─── Rating Stars ────────────────────────────────────── */
+.vp-rating {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.vp-rating__star--filled {
+  color: var(--orange);
+}
+
+.vp-rating__star--empty {
+  color: #E0E0E0;
+}
+
+.vp-rating__text {
+  margin-left: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ─── Edit Mode Inputs ────────────────────────────────── */
+.vp-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--input-border);
+  font-size: 14px;
+  font-family: var(--font);
+  font-weight: 500;
+  color: var(--text-primary);
+  background: var(--white);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.vp-input:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px var(--orange-ring);
+}
+
+.vp-input::placeholder {
+  color: var(--text-muted);
+  font-family: var(--font);
+}
+
+.vp-edit-row {
+  margin-bottom: 10px;
+}
+
+.vp-edit-row__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  display: block;
+}
+
+/* ─── Toggle (edit mode) ──────────────────────────────── */
+.vp-toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.vp-toggle-row__label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--black-soft);
+}
+
+.vp-toggle {
+  width: 44px;
+  height: 26px;
+  border-radius: 13px;
+  background: #DDD;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.3s ease;
+  border: none;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.vp-toggle--active {
+  background: var(--orange);
+}
+
+.vp-toggle__knob {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--white);
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.vp-toggle--active .vp-toggle__knob {
+  left: 21px;
+}
+
+/* ─── Action Buttons ──────────────────────────────────── */
+.vp-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+  padding-bottom: 20px;
+}
+
+.vp-btn {
+  width: 100%;
+  padding: 15px 20px;
+  border-radius: 14px;
+  border: none;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: var(--font);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s;
+  letter-spacing: -0.2px;
+}
+
+.vp-btn:active {
+  transform: scale(0.97);
+}
+
+.vp-btn--save {
+  background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+  color: var(--white);
+  box-shadow: 0 6px 20px var(--orange-glow);
+}
+
+.vp-btn--save:hover {
+  box-shadow: 0 8px 28px var(--orange-glow-strong);
+}
+
+.vp-btn--password {
+  background: var(--black);
+  color: var(--white);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.vp-btn--password:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
+
+.vp-btn--cancel {
+  background: #F5F5F5;
+  color: var(--text-secondary);
+}
+
+.vp-btn--delete {
+  background: var(--red);
+  color: #ffffff;
+  border: 1.5px solid var(--red);
+}
+
+.vp-btn--delete:hover {
+  background: var(--red-light);
+  color: var(--red);
+}
+
+.vp-btn--delete-confirm {
+  background: var(--red);
+  color: var(--white);
+}
+
+.vp-btn--logout {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1.5px solid var(--card-border);
+}
+
+/* ─── Delete Confirmation ─────────────────────────────── */
+.vp-delete-confirm {
+  background: var(--red-light);
+  padding: 16px;
+  border-radius: 14px;
+  border: 1.5px solid var(--red);
+  animation: vpSlideUp 0.3s ease both;
+}
+
+.vp-delete-confirm__text {
+  color: var(--red);
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.vp-delete-confirm__row {
+  display: flex;
+  gap: 10px;
+}
+
+/* ─── Animations ──────────────────────────────────────── */
+@keyframes vpSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vpFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

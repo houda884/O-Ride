@@ -1,0 +1,112 @@
+.driver-requests {
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.driver-requests__title {
+  color: #1A1A1A;
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  border-left: 4px solid #FF6600;
+  padding-left: 12px;
+}
+
+.driver-requests__loading {
+  padding: 20px;
+  text-align: center;
+  color: #888888;
+}
+
+.driver-requests__empty {
+  text-align: center;
+  padding: 40px;
+  color: #888;
+  border: 1px dashed #CCCCCC;
+  border-radius: 10px;
+  background-color: #FAFAFA;
+}
+
+.driver-requests__empty-icon {
+  font-size: 40px;
+  margin-bottom: 8px;
+}
+
+.driver-requests__card {
+  border: 1px solid #E0E0E0;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 14px;
+  background-color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.driver-requests__card p {
+  margin: 6px 0;
+  color: #1A1A1A;
+  font-size: 0.95rem;
+}
+
+.driver-requests__label {
+  font-weight: bold;
+  color: #1A1A1A;
+}
+
+.driver-requests__message {
+  background-color: #FFF3E0;
+  border-left: 3px solid #FF6600;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-top: 8px;
+  color: #1A1A1A;
+}
+
+.driver-requests__whatsapp {
+  color: #25D366;
+  font-weight: bold;
+  margin-top: 6px;
+}
+
+.driver-requests__statut {
+  margin-top: 10px;
+}
+
+.driver-requests__statut-badge {
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.driver-requests__statut-badge--accepted  { color: #1E5631; background-color: #EAFAF1; }
+.driver-requests__statut-badge--rejected  { color: #C0392B; background-color: #FDECEA; }
+.driver-requests__statut-badge--cancelled { color: #555555; background-color: #F0F0F0; }
+.driver-requests__statut-badge--pending   { color: #FF6600; background-color: #FFF3E0; }
+
+.driver-requests__actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.driver-requests__btn {
+  color: #FFFFFF;
+  padding: 8px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.9rem;
+  transition: opacity 0.2s ease;
+}
+
+.driver-requests__btn:hover {
+  opacity: 0.85;
+}
+
+.driver-requests__btn--accept {
+  background-color: #1E5631;
+}
+
+.driver-requests__btn--reject {
+  background-color: #C0392B;
+}

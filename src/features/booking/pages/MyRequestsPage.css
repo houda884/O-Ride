@@ -1,0 +1,58 @@
+.my-requests {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.my-requests__title {
+  color: #1A1A1A;
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  border-left: 4px solid #FF6600;
+  padding-left: 12px;
+}
+
+.my-requests__card {
+  border: 1px solid #E0E0E0;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 12px;
+  background-color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.my-requests__card p {
+  margin: 6px 0;
+  color: #1A1A1A;
+  font-size: 0.95rem;
+}
+
+.my-requests__label {
+  font-weight: bold;
+  color: #1A1A1A;
+}
+
+.my-requests__statut {
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.my-requests__statut--accepted  { color: #1E5631; background-color: #EAFAF1; }
+.my-requests__statut--rejected  { color: #C0392B; background-color: #FDECEA; }
+.my-requests__statut--cancelled { color: #555555; background-color: #F0F0F0; }
+.my-requests__statut--pending   { color: #FF6600; background-color: #FFF3E0; }
+
+.my-requests__empty {
+  text-align: center;
+  padding: 40px;
+  color: #888;
+  border: 1px dashed #CCCCCC;
+  border-radius: 10px;
+  background-color: #FAFAFA;
+}
+
+.my-requests__empty-icon {
+  font-size: 40px;
+  margin-bottom: 8px;
+}

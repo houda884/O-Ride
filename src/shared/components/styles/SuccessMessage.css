@@ -1,0 +1,146 @@
+/* ─── SuccessMessage.css ──────────────────────────────────────────────────── */
+
+@keyframes successSlideIn {
+  from {
+    transform: translateY(-28px) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes successSlideOut {
+  from {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-28px) scale(0.95);
+    opacity: 0;
+  }
+}
+
+@keyframes successIconPop {
+  0%   { transform: scale(0) rotate(-20deg); }
+  60%  { transform: scale(1.2) rotate(4deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes successBarShrink {
+  from { width: 100%; }
+  to   { width: 0%; }
+}
+
+/* Overlay anchor — fixed, top-center */
+.success-toast-wrapper {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: calc(100% - 44px);
+  max-width: 386px;
+}
+
+/* Card */
+.success-toast {
+  pointer-events: auto;
+  width: 100%;
+  background: #fff;
+  border-radius: 18px;
+  border: 1.5px solid #D1FAE5;
+  box-shadow:
+    0 4px 6px rgba(16, 185, 129, 0.06),
+    0 12px 32px rgba(0, 0, 0, 0.09);
+  overflow: hidden;
+  animation: successSlideIn 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.success-toast.hiding {
+  animation: successSlideOut 0.28s ease-in forwards;
+}
+
+/* Inner layout */
+.success-toast__body {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px 14px 14px;
+}
+
+/* Icon bubble */
+.success-toast__icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6EE7B7, #10B981);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: successIconPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;
+}
+
+.success-toast__icon svg {
+  display: block;
+}
+
+/* Text */
+.success-toast__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.success-toast__title {
+  margin: 0 0 2px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #065F46;
+  letter-spacing: -0.2px;
+}
+
+.success-toast__message {
+  margin: 0;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #6B7280;
+  line-height: 1.45;
+}
+
+/* Close button */
+.success-toast__close {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: #F3F4F6;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background 0.15s;
+  align-self: center;
+}
+
+.success-toast__close:hover {
+  background: #E5E7EB;
+}
+
+/* Progress bar */
+.success-toast__bar {
+  height: 3px;
+  background: linear-gradient(90deg, #10B981, #6EE7B7);
+  animation: successBarShrink 3.5s linear forwards;
+  transform-origin: left;
+}
